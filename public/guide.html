@@ -1,0 +1,479 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Coding Skills · 课程资料</title>
+<style>body{margin:0;background:#f8fafc;color:#132036;font:17px/1.8 system-ui,sans-serif}header,main{max-width:940px;margin:auto;padding:22px}header{border-bottom:1px solid #cad4e1}a{color:#2255d6;text-decoration:none}nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}nav a{color:#41506a}nav a.active{color:#1648e4;box-shadow:0 2px #1648e4}h1,h2{line-height:1.35;overflow-wrap:anywhere}h2{margin-top:2em;font-size:23px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #cad4e1;padding:10px;text-align:left;overflow-wrap:anywhere}pre{padding:19px 80px 19px 20px;background:#101929;color:#eff6ff;white-space:pre-wrap;position:relative;overflow-wrap:anywhere}button{position:absolute;top:10px;right:10px;border:1px solid #6e91fe;background:none;color:#eef;padding:5px 9px;cursor:pointer}code{font-size:.92em}main{padding-bottom:120px}section:last-child a{display:block;padding:6px 0}a:hover{text-decoration:underline}@media(max-width:600px){body{font-size:15px}td,th{padding:5px}pre{padding:55px 15px 16px}}@media print{header,button{display:none}}</style>
+<header><a href="./#/1">← 返回课件</a>　　 <b>AI Coding Skills</b><nav><a href="#0">速查手册</a><a href="#1">调用示例</a><a href="#2">安装与使用</a><a href="#3">讲师手册</a><a href="#4">来源清单</a><a href="#5">逐页跳转</a></nav></header>
+<main><section hidden><h1>任务速查</h1>
+<p>先确定下一步要消除哪一项不确定性。全套流程无需逐项执行。原作者的同名技能需要通过来源区分。</p>
+<table>
+<thead>
+<tr>
+<th>遇到的问题</th>
+<th>选择</th>
+<th>期望产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一句话有多种理解</td>
+<td>Lauren · <code>in-your-own-words</code></td>
+<td>看出双方理解的差异</td>
+</tr>
+<tr>
+<td>描述不出技术问题</td>
+<td>Lauren · <code>reframe</code></td>
+<td>获得术语、参考和更准确的提问</td>
+</tr>
+<tr>
+<td>边界与取舍未定</td>
+<td>Matt · <code>grill-with-docs</code></td>
+<td>统一术语，记录关键决策</td>
+</tr>
+<tr>
+<td>修改陌生模块</td>
+<td>Lauren · <code>how</code></td>
+<td>定位入口、状态和副作用</td>
+</tr>
+<tr>
+<td>存在多种实现路径</td>
+<td>Lauren · <code>architect</code></td>
+<td>比较接口与模块边界</td>
+</tr>
+<tr>
+<td>担心这次修好、下次又坏</td>
+<td>Matt · <code>tdd</code></td>
+<td>一个能复跑的回归用例和修改前后的结果</td>
+</tr>
+<tr>
+<td>现象反复且原因不明</td>
+<td>Matt · <code>diagnosing-bugs</code></td>
+<td>区分竞争假设，保留回归检查</td>
+</tr>
+<tr>
+<td>缺少项目级验收入口</td>
+<td>Lauren · <code>create-verification-skill</code></td>
+<td>生成并试用项目专属验证技能</td>
+</tr>
+<tr>
+<td>准备交付</td>
+<td>Matt · <code>code-review</code></td>
+<td>得到规范与需求两组发现</td>
+</tr>
+<tr>
+<td>改一条策略需要跨多处协调</td>
+<td>Matt · <code>improve-codebase-architecture</code></td>
+<td>生成候选报告，选择重构切口</td>
+</tr>
+<tr>
+<td>重复提醒仍然出错</td>
+<td>Lauren · <code>correct</code></td>
+<td>形成更难绕过的约束</td>
+</tr>
+</tbody></table>
+<h2>三条常用路径</h2>
+<ul>
+<li>新功能。先复述意图，词汇不清时 reframe，关键决策交给 grill-with-docs。带上术语和验收条件，用 how 定位入口、architect 比较方案、tdd 逐个验证行为。</li>
+<li>故障。diagnosing-bugs 建立最小复现。把可重复反例交给 tdd，回放原故障，再用 code-review 对照工单核查改动。</li>
+<li>交付。已有验证技能就直接运行。缺少控制和观测入口时再用 create-verification-skill。重复问题交给 correct，跨模块耦合交给 improve-codebase-architecture 先调查。</li>
+</ul>
+<h2>谁来负责</h2>
+<p>人决定业务承诺、风险、外部操作和是否交付。Agent 调查代码、比较方案、实施已授权的改动、执行检查。仓库约束和 CI 负责可执行的质量门槛。模型声称“已完成”时，请它展示输入、实际结果、期望结果以及未覆盖项。</p>
+</section><section hidden><h1>可复制的调用示例</h1>
+<p>先通过菜单选定对应作者的技能，再粘贴任务正文。这样也适用于命名空间有差异的插件。只粘贴正文不会保证技能已加载。涉及写入、提交和工具调用的任务请在合适的练习环境执行。</p>
+<h2>in-your-own-words · Lauren</h2>
+<p>一句话有多种理解。期望看出双方理解的差异。</p>
+<pre><code class="language-text">复述你理解的目标。特别说明“恢复”和“不丢数据”各指什么。把推测单列，等我确认。
+</code></pre>
+<h2>reframe · Lauren</h2>
+<p>描述不出技术问题。期望获得术语、参考和更准确的提问。</p>
+<pre><code class="language-text">一断网，设备就反复重试，还都挤在同一秒。调慢点行吗？请结合项目重试代码，指出这句话里可能混在一起的问题。把我的原话与专业术语逐一对应，给出能区分问题的观测信号、可核查的出处及相邻领域的借鉴边界。最后用这些概念改写我的提问，点出还需要权衡的指标，先不要改代码。
+</code></pre>
+<h2>grill-with-docs · Matt</h2>
+<p>边界与取舍未定。期望统一术语，记录关键决策。</p>
+<pre><code class="language-text">请先调查仓库，再分轮追问重连、离线、停用和数据保留的边界。每轮给出建议，等我回答。先展示术语表与 ADR 草稿。
+</code></pre>
+<h2>how · Lauren</h2>
+<p>修改陌生模块。期望定位入口、状态和副作用。</p>
+<pre><code class="language-text">只读查代码。设备 A 断一次网，哪些入口能启动采集？从超时和断开两个回调追到采集任务启动的位置。逐条标出文件、函数和状态所有者，区分已知事实与仍需运行验证的假设。
+</code></pre>
+<h2>architect · Lauren</h2>
+<p>存在多种实现路径。期望比较接口与模块边界。</p>
+<pre><code class="language-text">超时和断开两个入口都能启动采集。同一设备最多一个活跃任务。请比较各入口自己维护状态和共用设备管理器两种方案，画出接口签名、状态归属和同时收到两个通知时的行为，给出取舍与验收条件，等我确认再写代码。
+</code></pre>
+<h2>tdd · Matt</h2>
+<p>担心这次修好、下次又坏。期望一个能复跑的回归用例和修改前后的结果。</p>
+<pre><code class="language-text">同一台设备连续收到两次断线通知。请先写一条测试，再实现。连接恢复后，应该只有 1 个活跃采集任务。保留回归测试，给我修改前后的运行结果和复跑命令。无法运行就说明原因。
+</code></pre>
+<h2>diagnosing-bugs · Matt</h2>
+<p>现象反复且原因不明。期望区分竞争假设，保留回归检查。</p>
+<pre><code class="language-text">恢复后同一样本写入两次。先建立稳定复现，区分重复采集与重复写入两种假设，增加最小观测点，再修复并给出回归证据。
+</code></pre>
+<h2>create-verification-skill · Lauren</h2>
+<p>缺少项目级验收入口。期望生成并试用项目专属验证技能。</p>
+<pre><code class="language-text">调查项目的启动、断线模拟、观测与清理方法，为隔离测试环境创建 verify-reconnect。用已知双任务反例验证检查能失败，缺少入口时明确报告。
+</code></pre>
+<h2>code-review · Matt</h2>
+<p>准备交付。期望得到规范与需求两组发现。</p>
+<pre><code class="language-text">审查相对 main 分叉点以来的差异。分别核对仓库规范与已确认需求，特别检查等待重试时停用设备。给出具体位置、影响、复现办法，先不改代码。
+</code></pre>
+<h2>improve-codebase-architecture · Matt</h2>
+<p>改一条策略需要跨多处协调。期望生成候选报告，选择重构切口。</p>
+<pre><code class="language-text">调查哪些调用方重复处理重连与清理。列出可把行为收进小接口的候选点、证据和迁移成本。生成报告后等我选择。
+</code></pre>
+<h2>correct · Lauren</h2>
+<p>重复提醒仍然出错。期望形成更难绕过的约束。</p>
+<pre><code class="language-text">根据已有纠正记录找出绕过停用检查的重复错误。先评估能否收拢入口，再考虑类型、静态规则和测试。展示如何用历史反例证明约束有效。
+</code></pre>
+</section><section hidden><h1>安装与使用</h1>
+<h2>选一个工具，复制一条命令</h2>
+<p>先安装 Node.js 和 npm，在练习项目根目录打开终端。核对 <a href="https://github.com/mattpocock/skills">Matt 的原仓库</a> 和技能内容。下面只安装 Matt 的 tdd，按提示确认当前项目和安装方式。首次安装需要联网。</p>
+<h3>Claude Code</h3>
+<pre><code class="language-sh">npx skills@latest add mattpocock/skills --skill tdd -a claude-code
+</code></pre>
+<p>新会话输入 <code>/tdd</code>，再接任务。</p>
+<h3>Codex</h3>
+<pre><code class="language-sh">npx skills@latest add mattpocock/skills --skill tdd -a codex
+</code></pre>
+<p>新会话输入 <code>$tdd</code>，或从 <code>/skills</code> 中选取。</p>
+<h3>OpenCode</h3>
+<pre><code class="language-sh">npx skills@latest add mattpocock/skills --skill tdd -a opencode
+</code></pre>
+<p>新会话输入“请用 skill 工具加载 tdd”，接着描述任务。检查工具调用记录。若当前版本未发现该技能，检查项目下的 <code>.agents/skills/tdd/SKILL.md</code> 或 <code>.opencode/skills/tdd/SKILL.md</code> 及权限。</p>
+<h3>试用和管理</h3>
+<p>选好后发送“请先列出重连功能最值得测的一条规则，等我确认。”核对实际加载记录和来源。换技能时替换 <code>--skill</code> 后的名称并检查依赖。用 <code>npx skills@latest list</code> 检查、<code>npx skills@latest update</code> 更新、<code>npx skills@latest remove</code> 选择卸载项。</p>
+<p><a href="https://github.com/vercel-labs/skills">skills CLI</a> · <a href="https://code.claude.com/docs/en/skills">Claude Code</a> · <a href="https://developers.openai.com/codex/skills/">Codex</a> · <a href="https://opencode.ai/docs/skills/">OpenCode</a></p>
+<h2>Lauren 的课例 · Claude Code</h2>
+<p>上述命令只装 tdd。Lauren 的示例采用 pstack。后续投影片用 /技能名 简写，实际调用请用菜单里的完整前缀。未确认官方提供等效的 Codex 或 OpenCode 插件。</p>
+<p>在 Claude Code 交互窗口按顺序安装 Lauren 的插件。</p>
+<pre><code class="language-text">/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins
+/pstack:setup-pstack
+</code></pre>
+<p>在斜杠菜单核对命名空间。先尝试这个只读任务。</p>
+<pre><code class="language-text">/pstack:in-your-own-words 我想让设备重连后继续采集、保留已收到的样本。复述目标和疑点，然后停止。
+</code></pre>
+<p>通过 <code>/plugin</code> 检查已安装组件及市场更新设置，可停用或卸载。手动更新 pstack 可在终端使用 <code>claude plugin update pstack@cursor-plugins</code>。Cursor 特有的工具和自动化步骤受宿主限制，见 <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/harness/claude-code.md">官方适配说明</a>。</p>
+<h2>避免踩坑</h2>
+<ul>
+<li>两位作者都有 tdd。Matt 的版本面向纵向行为切片，Lauren 的版本更聚焦存在低成本回归路径的缺陷。还要区分 Claude Code 内置的 code-review。</li>
+<li>避免重复安装同名技能。检查 grill-with-docs 是否同时具备 grilling 与 domain-modeling。</li>
+<li>对照技能正文确认是否会写文件、发布工单、运行脚本、提交修改、调用多模型。对话约束无法替代宿主权限。首次试用限制写入与外部访问。</li>
+<li>如果无法发现，依次检查目录、文件名、元数据、作用域、插件状态和宿主版本。禁用自动触发的技能从菜单显式选取。</li>
+<li>更新后复跑一条只读意图复述、一条不应触发的无关任务和一个已知反例，核对来源、输出、失败信号。记录工作版本，必要时恢复此前版本。</li>
+<li>上述命令按资料基线整理，未在三个真实账号上执行。安装指令可能取得更新版本，使用时核对安装来源和实际菜单。</li>
+</ul>
+<h2>创建一个最小 Skill</h2>
+<p>把以下示例保存为对应技能目录中的 SKILL.md。接入实际项目时填写真实的验证命令和观测入口。此模板本身不附带设备或测试脚本。</p>
+<pre><code class="language-markdown">---
+name: verify-reconnect
+description: 设备连接管理逻辑发生变动，需要验收重连行为时使用。
+---
+
+只操作指定的隔离测试环境。先检查启动、模拟断线和清理入口。
+若任何入口缺失，报告“未验证”和所缺条件，禁止连接生产设备。
+记录设备 A、B 的采集基线和 A 的待写样本编号。
+重复触发 A 的断线事件，恢复后检查 A 只有一个任务，B 的采集连续。
+核对待写样本恰好写入一次。另测等待期间停用后不会重连。
+输出操作、期望、实测值、证据位置与未覆盖项，最后清理临时状态。
+</code></pre>
+<p>验证模板时，分别提供正常版本、已知双任务版本和缺环境的项目。预期结果依次为通过、失败和未验证。</p>
+<h2>官方来源与调用习惯</h2>
+<ul>
+<li>从 <a href="https://github.com/mattpocock/skills">Matt 的仓库</a> 看安装章节，进入 skills/engineering 或 skills/productivity 对照原文。通过插件或安装器装好后，每个仓库选择一次 setup-matt-pocock-skills，先看它会修改的配置。</li>
+<li>从 <a href="https://github.com/cursor/plugins/tree/main/pstack">Cursor 官方插件集合</a> 进入 pstack，清单作者应为 Lauren Tan。移植版需要另查改动和支持环境。</li>
+<li>手动安装时，将完整的技能目录放进对应宿主的技能目录。以 Codex 为例，项目用 .agents/skills/verify-reconnect/SKILL.md，个人用 ~/.agents/skills/verify-reconnect/SKILL.md。已有资源和依赖也要一并确认。删除自建技能前先备份，再移出发现目录并重新检查菜单。</li>
+</ul>
+<h2>课后查阅 · 什么放在哪里</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>适合放置的位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>这次任务与验收条件</td>
+<td>Prompt</td>
+</tr>
+<tr>
+<td>仓库的约定和常用命令</td>
+<td>项目指令，如 AGENTS.md</td>
+</tr>
+<tr>
+<td>可以跨任务使用的方法</td>
+<td>Skill</td>
+</tr>
+<tr>
+<td>接入项目以外的工具和数据</td>
+<td>已授权的 MCP 服务</td>
+</tr>
+<tr>
+<td>编辑后自动执行检查</td>
+<td>宿主支持的 Hooks</td>
+</tr>
+<tr>
+<td>独立调查或审查</td>
+<td>Subagent</td>
+</tr>
+</tbody></table>
+<p>Agent 通常先看到技能名称与描述，匹配或显式调用后再读取完整说明，参考资料按需使用。具体加载和调用方式由宿主决定。参见 <a href="https://agentskills.io/specification">Agent Skills 规范</a>。</p>
+<p>需要并行调查时，先写清楚目标、允许访问的范围和结果如何验收。可以用 pstack 的 poteto-mode 选择工作流。小任务优先用一个技能解决，避免把汇总多个答案的工作留给自己。</p>
+</section><section hidden><h1>讲师手册 · AI 辅助软件工程</h1>
+<p>共 27 页，40 分钟。所有运行数据均为教学模拟。方向键推进或回退。每页按出场顺序读对应提示，简讲时只保留最后一句结论。</p>
+<h2>1　AI 辅助软件工程</h2>
+<p><strong>断线现场 · 0:20</strong>　目标 / 简讲　用一个问题贯穿全场，如何知道工作真的完成了？</p>
+<p><strong>入场　从 Vibe Coding 到工程化开发</strong>　大家平时让 AI 写完代码后，做的第一件事是什么？今天我们用同一条需求，看看在哪些时刻应该停下来做判断，哪些工作可以放心交给 Agent。</p>
+<p>过渡　接下来，这条需求，你会直接交给 AI 吗？</p>
+<p><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf">依据 · overview</a></p>
+<h2>2　这条需求，你会直接交给 AI 吗？</h2>
+<p><strong>断线现场 · 0:40</strong>　目标 / 简讲　越早暴露假设，越容易改变方向。</p>
+<p><strong>入场　开发者</strong>　请大家想一下自己平时怎么发任务。把这句话直接粘到 Agent 里，第一眼会看它回了什么？</p>
+<p><strong>推进 1　Agent</strong>　回复很具体。问题是，我们没有说过设备可以回放历史。假如它只保存当前读数，这段设计还成立吗？</p>
+<p>过渡　接下来，断网这几秒，究竟丢了什么？</p>
+<p><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf">依据 · overview</a></p>
+<h2>3　断网这几秒，究竟丢了什么？</h2>
+<p><strong>断线现场 · 1:30</strong>　目标 / 简讲　先弄清数据在哪里，再决定软件能承诺什么。</p>
+<p><strong>入场　断网前</strong>　沿着三行从上往下读。设备每秒测一次，采集器收到读数后再写进数据库。#41 已写入，#42 还在队列中。</p>
+<p><strong>推进 1　网络断开</strong>　设备只保存最新值。等下一秒的读数覆盖了旧值，谁还能把过去的值找回来？</p>
+<p><strong>推进 2　恢复连接</strong>　回看上一页的承诺。设备没有回放能力。图里还有哪一份数据是我们能保护的？</p>
+<p><strong>推进 3　工单改写</strong>　指着队列里的 #42。一个“不丢”藏着两种完全不同的要求。后面我们会拿这条样本验收。</p>
+<p>过渡　接下来，用 npx 装一个 Skill，按工具选一行</p>
+<p><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf">依据 · overview</a></p>
+<h2>4　用 npx 装一个 Skill，按工具选一行</h2>
+<p><strong>找到并安装 Skills · 1:05</strong>　目标 / 简讲　记住仓库、技能名和目标工具。可在下方手册复制完整命令。</p>
+<p><strong>入场　项目目录</strong>　先装好 Node.js 和 npm。在练习项目的终端运行。认准 GitHub 上的 mattpocock/skills，选 Matt 的 tdd。下面把命令和参数拼在一起展示。</p>
+<p><strong>推进 1　选一个工具</strong>　-a 后面是工具名。用哪一个就复制哪一行，无需重复运行。安装要联网，演示是预制的。</p>
+<p>过渡　接下来，装好后，在项目里开一个新会话</p>
+<p><a href="https://github.com/vercel-labs/skills">依据 · platform</a></p>
+<h2>5　装好后，在项目里开一个新会话</h2>
+<p><strong>找到并安装 Skills · 0:55</strong>　目标 / 简讲　先选中技能，再交代你这次要解决的问题。</p>
+<p><strong>入场　同一件事</strong>　先用一个只读请求检查能否加载。这里演示的是文件安装，插件可能有前缀。</p>
+<p><strong>推进 1　确认加载</strong>　Claude Code 输入斜杠，Codex 输入美元符号选取。OpenCode 可以请 Agent 用 skill 工具加载指定 ID。仅看到模型回答不代表加载成功。</p>
+<p><strong>推进 2　换到 Lauren 的示例</strong>　后续斜杠加名称是课堂简写。在 Claude Code 装好 Lauren 的 pstack 插件后，通过 /pstack: 前缀选择。单装 tdd 不包含其他技能。</p>
+<p>过渡　接下来，“别影响 B”，只要 B 在线就够了吗？</p>
+<p><a href="https://github.com/vercel-labs/skills">依据 · platform</a></p>
+<h2>6　“别影响 B”，只要 B 在线就够了吗？</h2>
+<p><strong>写代码之前 · 1:30</strong>　目标 / 简讲　用一次复述发现误解，再用能观察到的结果纠正它。</p>
+<p><strong>入场　开发者</strong>　把工单的后半句交给 Lauren 的技能。它负责复述，等待确认是我们额外提出的要求。</p>
+<p><strong>推进 1　Agent 复述</strong>　请看 B 的绿灯。A 断开后，B 仍然在线，但它每秒的读数还在刷新吗？</p>
+<p><strong>推进 2　开发者纠正</strong>　同一段时间，要求 B 的采集序号从 7 走到 9。这样才有了后续可以验证的要求。</p>
+<p>过渡　接下来，用 /reframe 把一个现象拆成两个问题</p>
+<p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/in-your-own-words/SKILL.md">依据 · in-your-own-words</a></p>
+<h2>7　用 /reframe 把一个现象拆成两个问题</h2>
+<p><strong>写代码之前 · 1:50</strong>　目标 / 简讲　能说出现象却不知道专业叫法时，用 /reframe 找出影响方案的概念，再把原话改成能验证的问题。</p>
+<p><strong>入场　开发者原话</strong>　上一页我们请 Agent 复述意图。这次我自己也不知道该搜什么词。把这句原话和重试代码交给 /reframe，请它教我相关术语，再替我改写问题。图中每个点代表一次尝试，竖着对齐表示同时发起。</p>
+<p><strong>推进 1　指数退避</strong>　先看“反复重试”。每次失败后，分别等 1、2、4 秒再试，于是点落在第 1、3、7 秒。横着看变稀了，竖着看三台设备还在同一时刻发请求。仅把间隔调长漏掉了什么？</p>
+<p><strong>推进 2　随机抖动</strong>　再看“挤在同一秒”。借鉴分布式客户端重试时的随机抖动，让各台设备在退避窗口里独立抽取等待时间。看第一秒的三个点。三个时刻分开了，但按秒统计仍有三次。能不能降低峰值，要看实际时间窗口。原 Skill 会核查出处、借鉴相邻领域，完整输出有 8 到 12 个术语，这里只展开两个。</p>
+<p><strong>推进 3　改写后</strong>　现在我们知道该向 Agent 要什么证据了。用同一批设备和同一段模拟断网，比较固定间隔、指数退避和加抖动三种策略的每秒请求峰值与恢复耗时。哪种代价可以接受？让下一页的需求访谈来确认。</p>
+<p>过渡　接下来，/grill-with-docs  ·  把漏问的事问出来</p>
+<p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/reframe/SKILL.md">依据 · reframe</a></p>
+<h2>8　/grill-with-docs  ·  把漏问的事问出来</h2>
+<p><strong>写代码之前 · 1:55</strong>　目标 / 简讲　用追问找出没写进工单的例外，把口头取舍留给后续实现和审查。</p>
+<p><strong>入场　开发者</strong>　普通指令“按原需求做”会把业务取舍交给模型猜。这里请它先从仓库找事实，只把必须由人决定的事带回来。</p>
+<p><strong>推进 1　Agent</strong>　这个问题容易被忽略。请听众想象刚点了停用，五秒后又显示在线。这样符合预期吗？</p>
+<p><strong>推进 2　开发者</strong>　业务方在这里做出取舍。追问的价值在于提前发现用户操作与自动行为的冲突。</p>
+<p><strong>推进 3　确认后留下</strong>　要求把决定记下，再单独请 Agent 将它转成验收条件。稍后会拿这个条件反查提交。</p>
+<p>过渡　接下来，换个同事接手，他还能知道当时怎么定的吗？</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/grill-with-docs/SKILL.md">依据 · grill-with-docs</a></p>
+<h2>9　换个同事接手，他还能知道当时怎么定的吗？</h2>
+<p><strong>写代码之前 · 0:55</strong>　目标 / 简讲　让后续实现和审查都能引用同一份约定。</p>
+<p><strong>入场　GLOSSARY.md</strong>　领域术语表给同一词汇一个稳定定义。两个模块对“恢复”的理解也可能不同。</p>
+<p><strong>推进 1　决策记录 · ADR</strong>　这次记录停用与自动重试的优先级。只为有价值、难以从代码看出的决定写 ADR。</p>
+<p><strong>推进 2　验收条件</strong>　我们再从决定中提取验收条件。这是课堂组合用法，不保证原技能自动产出完整规格。</p>
+<p>过渡　接下来，/how  ·  现在是谁在启动采集？</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/grill-with-docs/SKILL.md">依据 · grill-with-docs</a></p>
+<h2>10　/how  ·  现在是谁在启动采集？</h2>
+<p><strong>写代码之前 · 1:50</strong>　目标 / 简讲　读陌生代码时，用 /how 追踪入口、调用关系和副作用，列出还缺的证据。</p>
+<p><strong>入场　开发者</strong>　我们回到开场那个有缺陷的初版。先别要求修复。how 让只读子 Agent 沿着代码解释系统怎样运行。给它明确的起点和终点，要求给出位置。</p>
+<p><strong>推进 1　第一条路径</strong>　模拟代码里，watch.go 的超时回调调度了一次重连，成功回调调用 Start(A)。单看这条路径，很容易以为任务只有一个。</p>
+<p><strong>推进 2　第二条路径</strong>　再找所有调用者，发现 socket.go 也会发出通知。同一次断线有可能走两条路径。强调这是代码调查，不是已经发生的运行记录。</p>
+<p><strong>推进 3　调查结论</strong>　把事实和待验证的推测分开。两个入口是事实；是否重复启动、是否导致重复入库，还要靠后面的受控复现。现在可以提出设计问题，谁负责决定能不能启动？</p>
+<p>过渡　接下来，/architect  ·  谁来决定能不能启动？</p>
+<p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/how/SKILL.md">依据 · how</a></p>
+<h2>11　/architect  ·  谁来决定能不能启动？</h2>
+<p><strong>写代码之前 · 2:20</strong>　目标 / 简讲　用 /architect 比较不同的状态归属和接口，让设计取舍落到一条可以验证的约束上。</p>
+<p><strong>入场　开发者</strong>　上一页查清了超时、断开两个入口。现在给 architect 一个不允许被破坏的条件，并请它比较接口和状态的归属。图里仍然是设备 A。</p>
+<p><strong>推进 1　方案 A</strong>　让超时入口和断开入口各存一个标记。每个入口都能挡住自己重复收到的消息，却不知道另一边已经启动。两个局部判断都正确，合起来仍可能出错。</p>
+<p><strong>推进 2　方案 B</strong>　两个入口都只调用 RequestStart(A)。每台设备有一个状态所有者，在一个不可分割的操作里检查并认领。第二个请求复用已有任务。代价是要统一处理失败释放和停用。</p>
+<p><strong>推进 3　设计决定</strong>　为什么选 B？调用方不用了解其他入口，新增手动重连也走同一接口。图是设计承诺，不保证实现正确。若把检查和认领写成两个操作，仍可能失败。下一步请 tdd 验证。</p>
+<p>过渡　接下来，下周有人改了代码，谁会发现又启动了两次？</p>
+<p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/architect/SKILL.md">依据 · architect</a></p>
+<h2>12　下周有人改了代码，谁会发现又启动了两次？</h2>
+<p><strong>开发与诊断 · 1:30</strong>　目标 / 简讲　如果一条业务规则值得长期保护，交付时就向 Agent 要一条可反复运行的测试。</p>
+<p><strong>入场　断线通知来了两次，只能启动一个采集任务。</strong>　两条线代表两种交付。今天都修好了，下周在两个版本中引入同一个错误。这里对比两次示例交付，不代表普通对话一定不写测试。</p>
+<p><strong>推进 1　直接让 AI 改</strong>　Agent 加了一段判断，报告手动试过一次。并没有留下专门检查重复通知的用例。</p>
+<p><strong>推进 2　带上 /tdd</strong>　测试驱动开发可以理解成先约定一道验收题。本例中，无论以后谁修改代码，跑这道题都能检查这个行为。</p>
+<p><strong>推进 3　交付差异</strong>　普通提示也能要求写测试。使用 Matt 的技能，让“行为先说清、每个行为留一条有效测试”成为稳定的工作习惯。</p>
+<p>过渡　接下来，怎么用 /tdd？先把验收题说清楚</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/tdd/SKILL.md">依据 · tdd</a></p>
+<h2>13　怎么用 /tdd？先把验收题说清楚</h2>
+<p><strong>开发与诊断 · 1:35</strong>　目标 / 简讲　给 Agent 一个场景、一条业务预期和你要带走的证据。</p>
+<p><strong>入场　告诉它场景</strong>　点击菜单选 Matt 的 tdd。先把设备、输入和时序说清楚。这里是连续送达，两个回调同时到达属于另一个条件。</p>
+<p><strong>推进 1　给出预期</strong>　数量来自刚才的人为约定。没有这个数字，模型只要看到设备在线就可能认为够了。不必指定它用锁还是用队列。</p>
+<p><strong>推进 2　指定交付</strong>　明确希望拿到什么。这些证据要求是我们的任务指令，不保证只选技能就有完整报告。</p>
+<p><strong>推进 3　下一步</strong>　如果它只回答“完成了”，就让它给出用例位置、失败原因与可执行的命令。下一页看如何判断返回的报告值不值得信。</p>
+<p>过渡　接下来，拿到测试报告，你只需要核对三件事</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/tdd/SKILL.md">依据 · tdd</a></p>
+<h2>14　拿到测试报告，你只需要核对三件事</h2>
+<p><strong>开发与诊断 · 1:25</strong>　目标 / 简讲　核对测试目标、旧版反例和新版结果，留下能复跑的命令。</p>
+<p><strong>入场　① 测的是原需求吗？</strong>　如果它只测是否连接成功，哪怕满屏通过也没有回答我们的问题。</p>
+<p><strong>推进 1　② 能抓到旧问题吗？</strong>　这个失败值得保留，因为原因正是我们担心的重复启动。环境没启动或代码编译失败不算抓住问题。</p>
+<p><strong>推进 2　③ 同一题再跑，结果呢？</strong>　这是同一个输入和相同的期望。拿到复跑命令后，未来改代码可以再次运行，也可以接入 CI。</p>
+<p><strong>推进 3　适用边界</strong>　这就是下一页的悬念。让开发者知道今天保护了什么，也知道什么还不能保证。本课固定版本的 Matt tdd 将重构放到后续审查。</p>
+<p>过渡　接下来，一次偶发故障，为什么不让 AI 直接修？</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/tdd/SKILL.md">依据 · tdd</a></p>
+<h2>15　一次偶发故障，为什么不让 AI 直接修？</h2>
+<p><strong>开发与诊断 · 1:30</strong>　目标 / 简讲　反复修不好时，先要能区分原因的证据。</p>
+<p><strong>入场　顺序测试通过了，现场偶尔还是写入两次。</strong>　上面的测试只覆盖顺序通知。先不要把猜测当结论。</p>
+<p><strong>推进 1　直接说</strong>　数据库去重或许能保护结果，却不能证明后台只启动了一个任务。</p>
+<p><strong>推进 2　换个要求</strong>　让 Agent 去找能让我们在两种解释中做选择的现场记录。</p>
+<p><strong>推进 3　判断标准</strong>　当你看到 AI 对同一个故障连续改动却解释不清时，切到诊断技能。</p>
+<p>过渡　接下来，/diagnosing-bugs  ·  重复的到底是哪一步？</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/diagnosing-bugs/SKILL.md">依据 · diagnosing-bugs</a></p>
+<h2>16　/diagnosing-bugs  ·  重复的到底是哪一步？</h2>
+<p><strong>开发与诊断 · 2:25</strong>　目标 / 简讲　拿到可以复现和排除其他解释的证据，再决定改哪里。</p>
+<p><strong>入场　给 Agent</strong>　要它保留稳定的复现方法，记录同一设备、同一样本和任务 ID。先问听众，如果一个任务写了两次，ID 应该有什么特征？</p>
+<p><strong>推进 1　如果只是写入重试</strong>　屏幕上是预测，不是观测。单看数据库两条相同数据无法区分原因。</p>
+<p><strong>推进 2　模拟现场记录</strong>　两个 ID 分别为 07、08，均来自该设备的采集器。下一步看它们什么时候开始。</p>
+<p><strong>推进 3　定位到入口</strong>　用可控时序重放，同时记录登记前后的顺序。现在知道问题在检查与登记没有合在一起，不靠修改等待时间掩盖。</p>
+<p><strong>推进 4　可以交付什么</strong>　原来的顺序用例仍然有效。新证据告诉我们还要增加并发用例。开发人员收到的报告要包含复现条件、定位证据和回归结果。</p>
+<p>过渡　接下来，一条测试通过，整张工单能关了吗？</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/diagnosing-bugs/SKILL.md">依据 · diagnosing-bugs</a></p>
+<h2>17　一条测试通过，整张工单能关了吗？</h2>
+<p><strong>验证与审查 · 1:25</strong>　目标 / 简讲　一条测试保护一个行为，系统验收检查多项承诺能否一起成立。</p>
+<p><strong>入场　验收重连功能。</strong>　让学员回忆工单里另外两个承诺。</p>
+<p><strong>推进 1　只看测试</strong>　局部用例并没有启动完整系统，也没读数据。</p>
+<p><strong>推进 2　看真实行为</strong>　需要把一连串操作和观察点固定下来，否则每次回归都得靠人回忆。</p>
+<p><strong>推进 3　使用时机</strong>　有现成验收脚本时先复用。没有稳定入口，才需要创建。</p>
+<p>过渡　接下来，把每次发版的手工检查交给 Agent</p>
+<p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill/SKILL.md">依据 · create-verification-skill</a></p>
+<h2>18　把每次发版的手工检查交给 Agent</h2>
+<p><strong>验证与审查 · 1:35</strong>　目标 / 简讲　第一次生成项目验收方法，以后复用同一份方法。</p>
+<p><strong>入场　只做一次</strong>　用 Lauren 的生成技能创建项目专用的验证 Skill。只在隔离环境运行，不能断开生产设备。</p>
+<p><strong>推进 1　定义成功</strong>　人负责告诉它哪些读数算通过。设定在三次采集周期内完成补写。</p>
+<p><strong>推进 2　要求交付</strong>　没有启动入口或权限时要报告未验证。验收流程本身也需要被验证。</p>
+<p><strong>推进 3　以后的每次发版</strong>　生成技能与执行技能的名字不同。课件用模拟产物说明区别，并不附赠真实设备脚本。</p>
+<p>过渡　接下来，哪条证据还没过关？</p>
+<p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill/SKILL.md">依据 · create-verification-skill</a></p>
+<h2>19　哪条证据还没过关？</h2>
+<p><strong>验证与审查 · 1:20</strong>　目标 / 简讲　验收报告同时展示证据、失败条件和未覆盖范围。</p>
+<p><strong>入场　建立基线</strong>　使用生成的项目技能。记下样本 ID、初始任务数和 B 的采集序号。</p>
+<p><strong>推进 1　注入事件</strong>　模拟隔离环境中的故障，不接触现场设备。观察活跃任务、落库记录和对照设备。</p>
+<p><strong>推进 2　发现缺口</strong>　场景参数设定为三次采集周期内完成补写。即使连接恢复，仍要报告验收失败。</p>
+<p><strong>推进 3　修复后重放</strong>　保留待写队列并在恢复后冲刷。以相同窗口重放，确认样本只写入一次，B 的序号连续。仍未验证进程崩溃场景。</p>
+<p>过渡　接下来，/code-review  ·  三项都通过，还漏了什么？</p>
+<p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill/SKILL.md">依据 · create-verification-skill</a></p>
+<h2>20　/code-review  ·  三项都通过，还漏了什么？</h2>
+<p><strong>验证与审查 · 2:25</strong>　目标 / 简讲　给审查者同时提供代码差异和原始需求，要求指出能影响交付的具体场景。</p>
+<p><strong>入场　给 Agent</strong>　单问“有没有问题”容易只得到风格建议。给出准确分支基准和原始工单，选择 Matt 的技能。</p>
+<p><strong>推进 1　代码风险</strong>　看改动里的停用函数。它只关闭了当前连接，没有清理定时任务。这是代码层面缺少资源清理。</p>
+<p><strong>推进 2　需求缺口</strong>　回到需求里的停用承诺。验收只覆盖了断线恢复，没有覆盖等待期间停用。</p>
+<p><strong>推进 3　交付决定</strong>　对风险较大的改动，可再用 Lauren 的 interrogate 试图用反例推翻结论。只有真实运行证明的发现才保留。</p>
+<p>过渡　接下来，同一条规则，为什么要改三个地方？</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/code-review/SKILL.md">依据 · code-review</a></p>
+<h2>21　同一条规则，为什么要改三个地方？</h2>
+<p><strong>持续改进 · 1:55</strong>　目标 / 简讲　当同一条规则要在多处同步修改时，先向 Agent 要一份有证据的重构候选报告。</p>
+<p><strong>入场　改动前</strong>　前面的设计统一了任务的启动权，但各调用方还在自行决定停用策略。问听众以后新增定时重连时，谁会记得再写一次？</p>
+<p><strong>推进 1　给 Agent</strong>　调用 improve-codebase-architecture。可以先索取报告，再选一个值得讨论的切口。不授权一次性重写。</p>
+<p><strong>推进 2　候选设计</strong>　变化是调用者不再需要知道停用规则。代价是旧入口需要迁移，先挑一个用测试保护。</p>
+<p><strong>推进 3　验收变化</strong>　深模块的价值可以通过下次需求来衡量。规则变了要改几处？调用者需要知道多少细节？</p>
+<p>过渡　接下来，同一句提醒，你已经说过几次？</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/improve-codebase-architecture/SKILL.md">依据 · improve-codebase-architecture</a></p>
+<h2>22　同一句提醒，你已经说过几次？</h2>
+<p><strong>持续改进 · 1:50</strong>　目标 / 简讲　重复纠正时，把“以后记住”变成项目自身的保护。</p>
+<p><strong>入场　设备已停用。点“立即重连”，竟然又上线了。</strong>　这是重构迁移时遗漏的旧入口。提醒能解决眼前问题，下次换一个会话又要重新说明。</p>
+<p><strong>推进 1　只修这次</strong>　现在能过了。但批量操作、命令行、定时重试都可能走别的路径。</p>
+<p><strong>推进 2　调用 /correct</strong>　提供已脱敏的纠正记录和反例。没有访问权限时不能假定它知道过往对话。</p>
+<p><strong>推进 3　看结果</strong>　要它用历史错误说明新约束能否阻止或发现同类问题。</p>
+<p>过渡　接下来，再加一个入口，旧错误还能重演吗？</p>
+<p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/correct/SKILL.md">依据 · correct</a></p>
+<h2>23　再加一个入口，旧错误还能重演吗？</h2>
+<p><strong>持续改进 · 1:25</strong>　目标 / 简讲　让一个曾经发生过的错误成为长期有效的检查。</p>
+<p><strong>入场　拿旧错误试一次</strong>　给它看旧版会误触发的操作，确认这个反例本身有效。</p>
+<p><strong>推进 1　收起绕行入口</strong>　优先改结构。做不到时评估类型、静态检查、测试和文档，按成本与效果选取。</p>
+<p><strong>推进 2　留下回归用例</strong>　把约束转成每次能重新检查的结果。</p>
+<p><strong>推进 3　下次有人删掉判断</strong>　要的结果是错误出现时马上可见。需要将测试接入真实 CI 才能自动发现。</p>
+<p>过渡　接下来，团队自己的 Skill，最少要写什么？</p>
+<p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/correct/SKILL.md">依据 · correct</a></p>
+<h2>24　团队自己的 Skill，最少要写什么？</h2>
+<p><strong>持续改进 · 1:30</strong>　目标 / 简讲　把团队反复使用的检查写进项目，下次通过菜单选用。</p>
+<p><strong>入场　名称</strong>　用上文的验收流程演示最小文件结构。项目根目录下用 .agents/skills/verify-reconnect/SKILL.md，示例针对 Codex。</p>
+<p><strong>推进 1　适用时机</strong>　描述什么时候使用，比泛泛地写“帮助开发”更容易选中。</p>
+<p><strong>推进 2　检查内容</strong>　具体启动方式可引用仓库脚本。右侧项目手册给出可复制模板。</p>
+<p><strong>推进 3　失败处理</strong>　这个示例是供团队填写的模板。没有操作入口时不能假装已经通过。分享给同事前，在一个已知失败场景中试过。</p>
+<p>过渡　接下来，一个新需求，怎样从对话走到交付？</p>
+<p><a href="https://agentskills.io/specification">依据 · spec</a></p>
+<h2>25　一个新需求，怎样从对话走到交付？</h2>
+<p><strong>从明天开始 · 1:35</strong>　目标 / 简讲　上一步留下什么，决定下一步需要给 Agent 什么。</p>
+<p><strong>入场　先定边界</strong>　标出按需选择的 in-your-own-words、reframe 和 grill-with-docs。清晰的小任务可以直接跳过。</p>
+<p><strong>推进 1　留下规格</strong>　to-spec 会发布工单，to-tickets 可记录依赖。使用前确认外部写入权限。</p>
+<p><strong>推进 2　选方案</strong>　让 how 查现状，architect 比方案。决定由谁负责合并请求，再动手。</p>
+<p><strong>推进 3　实现</strong>　implement 可以调用 tdd。原版本还会提交并启动审查，先确认分支与权限。这是教学组合，不要求固定顺序。</p>
+<p><strong>推进 4　验收与审查</strong>　这里用已经生成的 verify-reconnect。验收与独立审查补充不同证据。</p>
+<p>过渡　接下来，明天上班，按手头的任务选</p>
+<p><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/implement/SKILL.md">依据 · implement</a></p>
+<h2>26　明天上班，按手头的任务选</h2>
+<p><strong>从明天开始 · 1:05</strong>　目标 / 简讲　从当前最大的疑问出发，选一个能带来明确产出的 Skill。</p>
+<p><strong>入场　做新功能</strong>　先用 grill-with-docs 对齐目标。设计有争议再用 architect。用 tdd 留下行为检查，最后验收。</p>
+<p><strong>推进 1　修 Bug</strong>　不稳定的故障从 diagnosing-bugs 入手。已经有稳定反例，就直接从一条测试开始。</p>
+<p><strong>推进 2　维护老项目</strong>　先 how，再 code-review。反复改多处就调查重构机会。反复提醒同一件事就用 correct。</p>
+<p>过渡　接下来，让 AI 执行工程方法，让工程系统验证 AI 的结果。</p>
+<p><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf">依据 · overview</a></p>
+<h2>27　让 AI 执行工程方法，让工程系统验证 AI 的结果。</h2>
+<p><strong>从明天开始 · 0:40</strong>　目标 / 简讲　明确目标，建立反馈，保留证据。</p>
+<p>**入场　**　回到开场。如果 Agent 明天再说已经完成，你现在可以问它，执行了哪项检查，依据是什么，哪些风险还没有覆盖？标准课程到这里结束。</p>
+<p>标准课结束，按 H 查看资料。</p>
+<p><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf">依据 · overview</a></p>
+</section><section hidden><h1>资料基线 · 2026-12-14</h1>
+<p><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf">Matt Pocock</a> · <a href="https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack">Lauren Tan，pstack 0.15.51</a></p>
+<ul>
+<li><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf">overview</a> · 1、2、3、26、27 页</li>
+<li><a href="https://agentskills.io/specification">spec</a> · 24 页</li>
+<li><a href="https://github.com/vercel-labs/skills">platform</a> · 4、5 页</li>
+<li><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/in-your-own-words/SKILL.md">in-your-own-words</a> · 6 页</li>
+<li><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/reframe/SKILL.md">reframe</a> · 7 页</li>
+<li><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/grill-with-docs/SKILL.md">grill-with-docs</a> · 8、9 页</li>
+<li><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/how/SKILL.md">how</a> · 10 页</li>
+<li><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/architect/SKILL.md">architect</a> · 11 页</li>
+<li><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/tdd/SKILL.md">tdd</a> · 12、13、14 页</li>
+<li><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/diagnosing-bugs/SKILL.md">diagnosing-bugs</a> · 15、16 页</li>
+<li><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill/SKILL.md">create-verification-skill</a> · 17、18、19 页</li>
+<li><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/code-review/SKILL.md">code-review</a> · 20 页</li>
+<li><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/improve-codebase-architecture/SKILL.md">improve-codebase-architecture</a> · 21 页</li>
+<li><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/correct/SKILL.md">correct</a> · 22、23 页</li>
+<li><a href="https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/implement/SKILL.md">implement</a> · 25 页</li>
+</ul>
+<h2>补充一手资料</h2>
+<ul>
+<li><p><a href="https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/interrogate">第 20 页 · 对抗式审查</a> · <a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/to-spec">第 25 页 · 规格</a> · <a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/to-tickets">任务</a></p>
+</li>
+<li><p><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf">Matt 安装</a> · <a href="https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack">pstack 安装</a> · <a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/tdd">TDD 规则</a></p>
+</li>
+<li><p><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">第 7 页 · AWS Architecture Blog · Exponential Backoff and Jitter</a> — 解释重试成簇及随机化的影响。课件中的三个设备与时间点是自拟示意。</p>
+</li>
+<li><p><a href="https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/in-your-own-words/SKILL.md">原版复述技能</a></p>
+</li>
+<li><p><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/grill-me">grill-me 组合入口</a></p>
+</li>
+<li><p><a href="https://github.com/mattpocock/skills/tree/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/productivity/grilling">grilling 访谈流程</a></p>
+</li>
+<li><p><a href="https://www.aihero.dev/grill-with-docs">Matt 的使用讲解</a> · <a href="https://www.aihero.dev/videos">作者视频目录</a></p>
+</li>
+<li><p><a href="https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/docs/guide">pstack 原版指南</a> · <a href="https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/docs/harness/claude-code.md">Claude Code 适配说明</a></p>
+</li>
+<li><p><a href="https://code.claude.com/docs/en/skills">Claude Code</a> · <a href="https://opencode.ai/docs/skills/">OpenCode</a> · <a href="https://skills.sh/agent">npx 工具支持</a> · <a href="https://developers.openai.com/codex/skills/">Codex</a></p>
+</li>
+<li><p><a href="https://sli.dev/guide/ui">Slidev 演示</a> · <a href="https://sli.dev/guide/animations">步骤</a> · <a href="https://sli.dev/guide/hosting">构建</a></p>
+</li>
+<li><p>作者访谈 <a href="https://www.youtube.com/watch?v=MN9dGgmLyso">Lauren Tan</a> 及公开文章 <a href="https://x.com/poteto/status/2094457600259842065">The Complete Guide to pstack</a>、<a href="https://x.com/poteto/status/2069824386283319343">Loops You Can Trust</a> 仅作延伸阅读，未核对全文或逐字稿，不用于支持具体流程。</p>
+</li>
+</ul>
+<p>平台文档为当日在线版本。课堂的流程组合、设备案例、终端与指标由课程设计，均非作者原话或运行记录。</p>
+</section><section hidden><h1>逐页跳转</h1><a href="./#/1">01　AI 辅助软件工程</a><a href="./#/2">02　这条需求，你会直接交给 AI 吗？</a><a href="./#/3">03　断网这几秒，究竟丢了什么？</a><a href="./#/4">04　用 npx 装一个 Skill，按工具选一行</a><a href="./#/5">05　装好后，在项目里开一个新会话</a><a href="./#/6">06　“别影响 B”，只要 B 在线就够了吗？</a><a href="./#/7">07　用 /reframe 把一个现象拆成两个问题</a><a href="./#/8">08　/grill-with-docs  ·  把漏问的事问出来</a><a href="./#/9">09　换个同事接手，他还能知道当时怎么定的吗？</a><a href="./#/10">10　/how  ·  现在是谁在启动采集？</a><a href="./#/11">11　/architect  ·  谁来决定能不能启动？</a><a href="./#/12">12　下周有人改了代码，谁会发现又启动了两次？</a><a href="./#/13">13　怎么用 /tdd？先把验收题说清楚</a><a href="./#/14">14　拿到测试报告，你只需要核对三件事</a><a href="./#/15">15　一次偶发故障，为什么不让 AI 直接修？</a><a href="./#/16">16　/diagnosing-bugs  ·  重复的到底是哪一步？</a><a href="./#/17">17　一条测试通过，整张工单能关了吗？</a><a href="./#/18">18　把每次发版的手工检查交给 Agent</a><a href="./#/19">19　哪条证据还没过关？</a><a href="./#/20">20　/code-review  ·  三项都通过，还漏了什么？</a><a href="./#/21">21　同一条规则，为什么要改三个地方？</a><a href="./#/22">22　同一句提醒，你已经说过几次？</a><a href="./#/23">23　再加一个入口，旧错误还能重演吗？</a><a href="./#/24">24　团队自己的 Skill，最少要写什么？</a><a href="./#/25">25　一个新需求，怎样从对话走到交付？</a><a href="./#/26">26　明天上班，按手头的任务选</a><a href="./#/27">27　让 AI 执行工程方法，
+让工程系统验证 AI 的结果。</a></section></main>
+<script>
+const all=s=>[...document.querySelectorAll(s)]
+function show(){const [id,skill]=location.hash.slice(1).split('/');const n=/^[0-5]$/.test(id)?Number(id):0;all('section').forEach((el,i)=>el.hidden=i!==n);all('nav a').forEach((el,i)=>el.classList.toggle('active',i===n));scrollTo(0,0);if(n===1&&skill){const target=all('section')[1].querySelectorAll('h2');[...target].find(el=>el.textContent.split(' · ')[0]===skill)?.scrollIntoView()}}
+onhashchange=show;show()
+for(const pre of all('pre')){
+ const btn=document.createElement('button');btn.textContent='复制'
+ btn.onclick=async()=>{const code=pre.querySelector('code');try{await navigator.clipboard.writeText(code.textContent.trim());btn.textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='请复制'}setTimeout(()=>btn.textContent='复制',1800)}
+ pre.append(btn)
+}</script></html>
