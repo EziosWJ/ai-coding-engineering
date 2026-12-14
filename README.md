@@ -2,6 +2,8 @@
 
 中文投屏课件，27 页连续演示，约 40 分钟。讲解 Agent 的工程方法，设备系统仅作预制教学模拟。本项目不会连接 AI 服务或真实设备。
 
+在线预览：<https://ezioswj.github.io/ai-coding-engineering/> 。推送到 main 后由 GitHub Actions 自动构建并部署 `dist`，构建使用 `--base /ai-coding-engineering/` 适配子路径。站点公开，包含讲师备注。
+
 ## 离线播放
 
 解压离线包后，在含 dist 的目录启动。已安装 Node.js 22 或 24 时可直接运行下列命令，无需 npm 安装。Windows 也可双击 start.cmd。
